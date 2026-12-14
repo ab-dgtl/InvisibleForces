@@ -43,6 +43,14 @@ test('form bounds and exact product values remain consistent with JavaScript', (
   assert.doesNotMatch(read('js/main.js'), /tables\/orders|api\.telegram\.org\/bot/);
 });
 
+test('about section includes audience text and photo while keeping Kailash', () => {
+  const about = read('index.html').match(/<section[^>]*id="about-me">([\s\S]*?)<\/section>/)[1];
+  assert.ok(about.includes('В октябре 2026 года получила благословение на аудиенции Его Святейшества Далай-ламы XIV.'));
+  assert.match(about, /src="images\/kailash\.png"/);
+  assert.match(about, /src="images\/audience-october-2026\.webp"[^>]*loading="lazy"[^>]*width="1400" height="1180"/);
+  assert.ok(fs.existsSync(path.join(__dirname, '..', 'images/audience-october-2026.webp')));
+});
+
 test('combo appears in hero, tariffs, fifth form option and structured offers', () => {
   const html = read('index.html');
   const value = 'Комбо из двух раскладов — 12 990 руб';

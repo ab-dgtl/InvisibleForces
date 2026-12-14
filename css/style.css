@@ -662,6 +662,9 @@ p { margin: 0 0 1.1em; }
   box-shadow: var(--shadow);
 }
 .about-media img { aspect-ratio: 4 / 3; object-fit: cover; filter: saturate(0.76) brightness(0.86) contrast(1.03); }
+.about-gallery { display: grid; gap: 1.5rem; min-width: 0; }
+.about-gallery .about-media { position: static; }
+.about-media--audience img { width: 100%; aspect-ratio: auto; object-fit: contain; filter: none; }
 .about-media figcaption {
   padding: 0.75rem 1.1rem;
   font-size: 0.8rem;
