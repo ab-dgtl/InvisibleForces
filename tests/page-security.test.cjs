@@ -38,7 +38,21 @@ test('form bounds and exact product values remain consistent with JavaScript', (
   }
   assert.match(html, /id="field-website" name="contact_check"/);
   const options = [...html.matchAll(/<option value="([^"]+)"/g)].map(match => match[1]);
-  assert.equal(options.length, 4);
+  assert.equal(options.length, 5);
   for (const option of options) assert.ok(read('js/main.js').includes("'" + option + "': 'https://link.payform.ru/"));
   assert.doesNotMatch(read('js/main.js'), /tables\/orders|api\.telegram\.org\/bot/);
+});
+
+test('combo appears in hero, tariffs, fifth form option and structured offers', () => {
+  const html = read('index.html');
+  const value = 'Комбо из двух раскладов — 12 990 руб';
+  assert.equal(html.split('data-tariff="' + value + '"').length - 1, 2);
+  assert.match(html, /class="combo-promo"/);
+  assert.match(html, /class="tariff-card tariff-card--combo reveal"/);
+  const values = [...html.matchAll(/<option value="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(values[4], value);
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const offers = schema['@graph'].find(item => item['@type'] === 'ProfessionalService').makesOffer;
+  assert.equal(offers.length, 5);
+  assert.equal(offers.find(item => item.name === 'Комбо из двух раскладов').price, '12990');
 });

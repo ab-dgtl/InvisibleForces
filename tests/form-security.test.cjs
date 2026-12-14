@@ -8,7 +8,8 @@ const products = {
   'Silver — 3 500 р': 'ab5074df-54cc-4417-8ee7-40da778a4eec',
   'Gold — 15 000 р': '47766fb9-0e86-4da1-85f3-718eb51d43fa',
   '12 сфер жизни — 7500 руб': '78c28127-ff1a-45f4-a2a9-d4038a21f13b',
-  '12 карт 12 месяцев — 7500 руб': 'c49b52d2-ccf9-4541-8b0d-8f349b308fa3'
+  '12 карт 12 месяцев — 7500 руб': 'c49b52d2-ccf9-4541-8b0d-8f349b308fa3',
+  'Комбо из двух раскладов — 12 990 руб': '1e39e230-53cb-4334-905a-f947623c1335'
 };
 const tick = () => new Promise(resolve => setImmediate(resolve));
 function setup(options = {}) {
