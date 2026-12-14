@@ -289,6 +289,8 @@ p { margin: 0 0 1.1em; }
 .hero--offer { padding-top: 3rem; padding-bottom: 4.5rem; }
 .combo-promo {
   display: grid;
+  position: relative;
+  z-index: 1;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 1.5rem;
@@ -296,9 +298,10 @@ p { margin: 0 0 1.1em; }
   padding: 1.4rem 1.6rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgba(16, 6, 42, 0.72);
+  background: rgba(16, 6, 42, 0.90);
   text-align: left;
 }
+.combo-promo-bauble { position: absolute; right: 13px; top: -1px; pointer-events: none; }
 .combo-promo .eyebrow,
 .tariff-card--combo .eyebrow { margin-bottom: 0.6rem; letter-spacing: 0.18em; }
 .combo-promo h2 { font-size: clamp(1.5rem, 3vw, 2rem); color: var(--gold-100); margin-bottom: 0.45rem; }
